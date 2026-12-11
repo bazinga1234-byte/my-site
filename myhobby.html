@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Read With Me</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Kanit:wght@300;400;500;600;700&display=swap');
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #FAF5EB;
+      --surface: #fee1ae;
+      --ink: #442D1C;
+      --accent: #743014;
+    }
+    body {
+      margin: 0;
+      font-family: "Kanit", sans-serif;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    header, main, footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+      text-align: center;
+    }
+    h1, h2 { color: var(--accent); }
+    .card {
+      background: var(--surface);
+      padding: 16px;
+      border: 1px solid #e7dccd;
+      border-radius: 12px;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+    nav a {
+      color: var(--accent);
+      padding: 6px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    nav a:hover {
+      background: var(--accent);
+      color: var(--surface);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width:600px) {
+      .cards { grid-template-columns: 1fr; }
+      nav { flex-direction: column; }
+    }
+    .btn {
+      background: var(--accent);
+      color: var(--surface);
+      border: 0;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .hidden { display: none; }
+    body.dark {
+      --bg: #391214;
+      --surface: #451425;
+      --ink: #fcf0f0;
+      --accent: #eae5e1;
+    }
+    #themeBtn {
+      margin-bottom: 20px;
+    }
+    #speedBtn {
+      margin-top: 20px;
+    }
+    #bmi label { display: block; margin: 8px 0; }
+    #bmi input { font: inherit; padding: 6px 10px; width: 120 px;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Read With Me</h1>
+    <p>เชิญชวนทุกคนหยิบหนังสือขึ้นมาอ่าน :D</p>
+    <button id="themeBtn" class="btn">Change Theme</button>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#guide">Guide</a>
+      <a href="#speed">Reading Speed</a>
+      <a href="#recommendations">Recommendations</a>
+      <a href="#faq">FAQs</a>
+    </nav>
+  </header>
+  <main>
+    <section id="about">
+      <h2>
+        ทำไมถึงชอบอ่านหนังสือ
+      </h2>
+      <p>ความรู้สึกตอนอ่านหนังสือมันวิเศษมาก ทุกๆ ครั้งที่หยิบหนังสือขึ้นมาอ่าน รู้สึกจดจ่อมากๆ จนเหมือนหลุดไปอยู่อีกโลกนึงเลยทีเดียว</p>
+    </section>
+    <section id="guide">
+      <h2>
+        Your Guide to Reading
+      </h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Genres</h3>
+          <p>ชอบหรือว่าอยากอ่านหนังสือประเภทอะไร ไม่ว่าจะเป็น นิยายสืบสวนหรือโรแมนติก หรือว่าจะเป็น Non-fiction</p>
+        </article>
+        <article class="card">
+          <h3>Channels</h3>
+          <p>
+            แนะนำช่อง BookTok/BookTube
+          </p>
+          <ul>
+            <li>@jajaaaajj</li>
+            <li>Reads with Rachel</li>
+            <li>Peruse Project</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>
+            Where to buy?
+          </h3>
+          <ul>
+            <li>ฺBookshops: Naiin, SE-ED, Kinokuniya</li>
+            <li>Online: Socials, Shopee </li>
+            <li>Books Conventions</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+    <section id="speed">
+      <h2>คำนวณความเร็วในการอ่านของคุณ</h2>
+      <p>กรอกจำนวนหน้าและเวลา แล้วกดปุ่มคำนวณ</p>
+      <label>จำนวนหน้า <input id="pages" type="number" placeholder="เช่น 300"></label>
+      <label>เวลา (นาที) <input id="minutes" type="number" placeholder="เช่น 60"></label>
+      <button id="speedBtn" class="btn">คำนวณ</button>
+      <p id="speedResult"></p>
+    </section>
+    <section id="recommendations">
+      <h2>
+        December's Recommendations
+      </h2>
+      <img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1637380516i/232573.jpg" alt="A Christmas Carol" width="100">
+      <img src="https://m.media-amazon.com/images/I/81aY+Fk-g8L._UF1000,1000_QL80_.jpg" alt="Murder on the Orient Express" width="100">
+      <img src="https://upload.wikimedia.org/wikipedia/en/6/6b/Harry_Potter_and_the_Philosopher%27s_Stone_Book_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Harry Potter and the Philosopher's Stone" width="100">
+    </section>
+    <section id="faq">
+      <h2>
+        Frequently Asked Questions
+      </h2>
+      <h3>อ่าน Hardcopy หรือ E-book ดี?</h3>
+      <button id="faqBtn1" class="btn" aria-expanded="false">ดูคำตอบ</button>
+      <p id="faqAnswer1" class="hidden">ส่วนตัวแนะนำว่า เลือกทั้งสองแบบตามโอกาส
+ถ้าอยากอ่านแบบผ่อนคลายและชอบสะสมหนังสือ → Hardcopy
+ถ้าอยากอ่านสะดวกและพกหนังสือไปได้ทุกที่ → E-book</p>
+      <h3>
+        ทำอย่างไรให้มีนิสัยรักการอ่าน?
+      </h3>
+      <button id="faqBtn2" class="btn" aria-expanded="false">ดูคำตอบ</button>
+      <p id="faqAnswer2" class="hidden">ลองเริ่มจากการอ่านวันละ 10-15 นาที หรือเลือกหนังสือแนวที่ตัวเองสนใจ ไม่จำเป็นต้องฝืนอ่านเยอะ ๆ ในครั้งเดียว ค่อย ๆ สร้างความเคยชินไปเรื่อย ๆ</p>
+    </section>
+  </main>
+  <footer>
+    <p>จัดทำโดย นางสาวภัทรานิษฐ์ อิทธิธรรมบูรณ์ ม.4/9 เลขที่ 4</p>
+  </footer>
+  <script>
+    const faqBtn1 = document.querySelector("#faqBtn1");
+    const faqBtn2 = document.querySelector("#faqBtn2");
+    
+    const faqAnswer1 = document.querySelector("#faqAnswer1");
+    const faqAnswer2 = document.querySelector("#faqAnswer2");
+    
+    faqBtn1.addEventListener("click", function () {
+      faqAnswer1.classList.toggle("hidden");
+      faqBtn1.textContent = faqAnswer1.classList.contains("hidden") ? "ดูคำตอบ" : "ซ่อนคำตอบ" ;
+    });
+    faqBtn2.addEventListener("click", function () {
+      faqAnswer2.classList.toggle("hidden");
+      faqBtn2.textContent = faqAnswer2.classList.contains("hidden") ? "ดูคำตอบ" : "ซ่อนคำตอบ" ;
+    });
+    const themeBtn = document.querySelector("#themeBtn");
+    themeBtn.addEventListener("click", function () {
+      document.body.classList.toggle("dark");
+    });
+    const readBtn = document.querySelector("#speedBtn");
+    const pagesInput = document.querySelector("#pages");
+    const minutesInput = document.querySelector("#minutes");
+    const speedResult = document.querySelector("#speedResult");
+    speedBtn.addEventListener("click", function () {
+      const pages = Number(pagesInput.value);
+      const minutes = Number(minutesInput.value);
+      const speed = pages * 275 / minutes;
+      speedResult.textContent = "ความเร็วในการอ่านของคุณคือ " + speed + " คำต่อนาที";
+    });
+  </script>
+</body>
+</html>
