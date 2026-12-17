@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Reading Nook</title>
+  <style>
+    body { font-family: sans-serif; background: #f0fdf4; color: #1f2937; padding: 20px; }
+    .card { background: white; border-radius: 12px; padding: 16px 20px; max-width: 420px; }
+    h1 { color: #15803d; font-size: 24px; margin: 0 0 12px; }
+    label { display: block; margin: 8px 0; }
+    input, select, textarea { font: inherit; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    button { background: #15803d; color: white; border: 0; border-radius: 8px; padding: 8px 16px; font: inherit; cursor: pointer; margin: 6px 6px 0 0; }
+    #result { font-weight: bold; }
+    .error {
+    color: red;
+    font-size: 12px;
+    margin: 3px 0;
+    }
+    .bad {
+    color: red;
+    font-size: 12px;
+    margin: 3px 0;
+    }
+    input[type=number] { width: 90px; }
+    .goal { color: #15803d; }
+
+    .progress-bar {
+    width: 100%;
+    height: 15px;
+    background-color: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+    }
+
+    .progress {
+    width: 0%;
+    height: 100%;
+    background-color: #399B79;
+    border-radius: 20px;
+    transition: width 0.5s;
+    }
+
+    .progress-bar {
+    display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>The Reading Nook</h1>
+    <h3>Your Personal Reading Tracker :) </h3>
+    <label>Book Title<input id="bookTitle" type="text" placeholder="Ex. Animal Farm"></label>
+    <p class="error" id="titleError"></p>
+    <label>Genre
+      <select id="genre">
+        <option value="">-Choose-</option>
+        <option value="Fiction">Fiction</option>
+        <option value="Non-Fiction">Non-Fiction</option>
+      </select>
+    </label>
+    <p class="error" id="genreError"></p>
+    <label>Total Pages<input id="totalPages" type="number" placeholder="Ex. 367"></label>
+    <p class="error" id="totalError"></p>
+    <label>Pages You've Read<input id="pagesRead" type="number" placeholder="Ex. 50"></label>
+    <p class="error" id="readError"></p>
+    <label>Time Spent Reading (minutes) <input id="timeSpent" type="number" placeholder="Ex. 60" ></label>
+    <p class="error" id="timeError"></p>
+    <button id="update">Update Progress</button>
+    <button id="newBook">New Book</button>
+    <p id="validationResult"></p>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <div id="result">
+    <p id="bookInfoText"></p>
+    <p id="progressText"></p>
+    <p id="remainingText"></p>
+    <p id="speedText"></p>
+    <p id="booksFinished">Books finished: 0</p>
+  </div>
+
+</div>
+
+</body>
+<footer>
+  <p> Made by Pattranit Ittitammaboon M.4/9</p>
+</footer>
+
+<script>
+  let finishedCount = Number(localStorage.getItem("finishedCount")) || 0;
+  document.querySelector("#booksFinished").textContent =
+  "Books finished: " + finishedCount;
+
+  const bookTitle = document.querySelector("#bookTitle");
+  const genre = document.querySelector("#genre");
+  const totalPages = document.querySelector("#totalPages");
+  const pagesRead = document.querySelector("#pagesRead");
+  const timeSpent = document.querySelector("#timeSpent");
+
+  const titleError = document.querySelector("#titleError");
+  const genreError = document.querySelector("#genreError");
+  const totalError = document.querySelector("#totalError");
+  const readError = document.querySelector("#readError");
+  const timeError = document.querySelector("#timeError");
+
+  //checking functions
+  function checkTitle() {
+      if (bookTitle.value.trim() === "") {
+        titleError.textContent = "Please type book title";
+        return false;
+      }
+      titleError.textContent = "";
+      return true;
+    }
+  function checkGenre() {
+      if (genre.value.trim() === "") {
+        genreError.textContent = "Please pick a genre";
+        return false;
+      }
+      genreError.textContent = "";
+      return true;
+    }
+
+  function checkTotal() {
+      if (totalPages.value.trim() === "") {
+        totalError.textContent = "Please add total pages";
+        return false;
+      }
+      if (Number(totalPages.value) <= 0) {
+        totalError.textContent = "Pages must be greater than 0";
+        return false;
+      }
+      totalError.textContent = "";
+      return true;
+    }
+
+  function checkRead() {
+      if (pagesRead.value.trim() === "") {
+        readError.textContent = "Please add pages you've read";
+        return false;
+      }
+      if (Number(pagesRead.value) < 0 ||
+        Number(pagesRead.value) > Number(totalPages.value)) {
+        readError.textContent = "Pages must be greater than 0 and not more that total";
+        return false;
+      }
+      readError.textContent = "";
+      return true;
+    }
+    
+  function checkTime() {
+      if (timeSpent.value.trim() === "") {
+        timeError.textContent = "Please add time spent reading";
+        return false;
+      }
+      if (Number(timeSpent.value) <= 0) {
+        timeError.textContent = "Time must be greater than 0";
+        return false;
+      }
+      timeError.textContent = "";
+      return true;
+    }
+
+  //blur then change
+  bookTitle.addEventListener("blur", checkTitle);
+  genre.addEventListener("blur", checkGenre);
+  totalPages.addEventListener("blur", checkTotal);
+  pagesRead.addEventListener("blur", checkRead);
+  timeSpent.addEventListener("blur", checkTime);
+
+  //calculations
+  const update = document.querySelector("#update");
+  const validationResult = document.querySelector("#validationResult");
+
+  update.addEventListener("click", function() {
+
+    if (checkTitle() && checkGenre() && checkTotal()
+        && checkRead() && checkTime()) {
+
+        // Your calculations here
+        let percentage = (Number(pagesRead.value) / Number(totalPages.value)) * 100;
+        let remaining = Number(totalPages.value) - Number(pagesRead.value);
+        let pagesPerMin = Number(pagesRead.value) /Number(timeSpent.value);
+
+        // Display results here
+        document.querySelector("#bookInfoText").textContent =
+        "You're reading: " + bookTitle.value + " | Genre: " + genre.value; 
+
+        document.querySelector("#progressText").textContent =
+        "Reading progress: " + percentage.toFixed(1) + "%";
+
+        document.querySelector("#remainingText").textContent =
+        "Pages remaining: " + remaining;
+
+        document.querySelector("#speedText").textContent =
+        "Reading speed: " + pagesPerMin.toFixed(2) + " pages/min";
+
+        document.querySelector("#booksFinished").textContent =
+        "Books finished: " + finishedCount;
+        
+
+        //update bar
+        document.querySelector("#progress").style.width = percentage + "%";
+
+        document.querySelector(".progress-bar").style.display = "block";
+
+
+        // Save book information
+        localStorage.setItem("bookTitle", bookTitle.value);
+        localStorage.setItem("genre", genre.value);
+        localStorage.setItem("totalPages", totalPages.value);
+        localStorage.setItem("pagesRead", pagesRead.value);
+        localStorage.setItem("timeSpent", timeSpent.value);
+
+    } 
+    else {
+          validationResult.className = "bad";
+          validationResult.textContent =
+          "Please check the information highlighted above.";
+    }
+
+  });
+  // Load saved book information
+  bookTitle.value = localStorage.getItem("bookTitle") || "";
+  genre.value = localStorage.getItem("genre") || "";
+  totalPages.value = localStorage.getItem("totalPages") || "";
+  pagesRead.value = localStorage.getItem("pagesRead") || "";
+  timeSpent.value = localStorage.getItem("timeSpent") || "";
+
+  // Show previous results if saved data exists
+  if (
+  bookTitle.value !== "" &&
+  genre.value !== "" &&
+  totalPages.value !== "" &&
+  pagesRead.value !== "" &&
+  timeSpent.value !== ""
+  ) {
+  update.click();
+  }
+
+  const newBook = document.querySelector("#newBook");
+
+newBook.addEventListener("click", function() {
+  //count finished book
+  if (
+  totalPages.value !== "" &&
+  pagesRead.value !== "" &&
+  Number(pagesRead.value) === Number(totalPages.value)
+  ) {
+  finishedCount++;
+
+  localStorage.setItem("finishedCount", finishedCount);
+
+  document.querySelector("#booksFinished").textContent =
+    "Books finished: " + finishedCount;
+  }
+
+  // Clear input fields
+  bookTitle.value = "";
+  genre.value = "";
+  totalPages.value = "";
+  pagesRead.value = "";
+  timeSpent.value = "";
+
+  // Clear error messages
+  titleError.textContent = "";
+  genreError.textContent = "";
+  totalError.textContent = "";
+  readError.textContent = "";
+  timeError.textContent = "";
+
+  // Clear results
+  document.querySelector("#progressText").textContent = "";
+  document.querySelector("#remainingText").textContent = "";
+  document.querySelector("#speedText").textContent = "";
+
+  // Hide and reset progress bar
+  document.querySelector("#progress").style.width = "0%";
+  document.querySelector(".progress-bar").style.display = "none";
+
+  // Remove saved data
+  localStorage.removeItem("bookTitle");
+  localStorage.removeItem("genre");
+  localStorage.removeItem("totalPages");
+  localStorage.removeItem("pagesRead");
+  localStorage.removeItem("timeSpent");
+  });
+</script>
