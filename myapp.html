@@ -5,13 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Reading Nook</title>
   <style>
-    body { font-family: sans-serif; background: #f0fdf4; color: #1f2937; padding: 20px; }
-    .card { background: white; border-radius: 12px; padding: 16px 20px; max-width: 420px; }
-    h1 { color: #15803d; font-size: 24px; margin: 0 0 12px; }
-    label { display: block; margin: 8px 0; }
-    input, select, textarea { font: inherit; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
-    button { background: #15803d; color: white; border: 0; border-radius: 8px; padding: 8px 16px; font: inherit; cursor: pointer; margin: 6px 6px 0 0; }
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Kanit:wght@300;400;500;600;700&family=Ribeye+Marrow&display=swap');
+    body { font-family: Kanit, sans-serif; 
+    text-align: center;
+    background: #caf0f8 ; 
+    color: #1f2937; 
+    padding: 20px; }
+
+    .card { background: #ade8f4; 
+    text-align: left;
+    border-radius: 12px; 
+    padding: 20px 32px; 
+    max-width: 420px; 
+    margin: 0 auto;
+    }
+
+    h1 {
+    font-family: "Ribeye Marrow", cursive; 
+    color: #03045e; 
+    font-size: 30px; 
+    margin: 0 0 12px; }
+
+    h
+
+    footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    label { display: block; 
+    margin: 10px 0; }
+
+    input, select, textarea { font: inherit; 
+    padding: 6px 10px; 
+    border: 1px solid #cbd5e1; 
+    border-radius: 8px; }
+
+    button { background: #2a5674; 
+    color: white; 
+    border: 0; 
+    border-radius: 8px; 
+    padding: 8px 16px; 
+    font: inherit; 
+    cursor: pointer; 
+    margin: 6px 6px 0 0; }
+
     #result { font-weight: bold; }
+
     .error {
     color: red;
     font-size: 12px;
@@ -22,14 +64,16 @@
     font-size: 12px;
     margin: 3px 0;
     }
-    input[type=number] { width: 90px; }
-    .goal { color: #15803d; }
+    input[type=number] { 
+    width: 90px; 
+    }
 
     .progress-bar {
     width: 100%;
     height: 15px;
     background-color: #ddd;
     border-radius: 20px;
+    margin: 20px auto;
     overflow: hidden;
     }
 
@@ -44,12 +88,15 @@
     .progress-bar {
     display: none;
     }
+
   </style>
 </head>
 <body>
+  <header>
+    <h1> The Reading Nook📖</h1>
+  </header>
   <div class="card">
-    <h1>The Reading Nook</h1>
-    <h3>Your Personal Reading Tracker :) </h3>
+    <h3>Your Personal Reading Tracker .°˖✧</h3>
     <label>Book Title<input id="bookTitle" type="text" placeholder="Ex. Animal Farm"></label>
     <p class="error" id="titleError"></p>
     <label>Genre
@@ -145,7 +192,7 @@
       }
       if (Number(pagesRead.value) < 0 ||
         Number(pagesRead.value) > Number(totalPages.value)) {
-        readError.textContent = "Pages must be greater than 0 and not more that total";
+        readError.textContent = "Pages must be greater than 0 and not more than total";
         return false;
       }
       readError.textContent = "";
